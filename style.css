@@ -1,0 +1,180 @@
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 500;
+  src: url(./assets/fonts/barlow-semi-condensed-v16-latin-500.woff2) format(woff2);
+}
+
+@font-face {
+  font-family: 'Barlow Semi Condensed';
+  font-weight: 600;
+  src: url(./assets/fonts/barlow-semi-condensed-v16-latin-600.woff2) format(woff2);
+}
+
+:root{
+  --clr-white: hsl(0, 0%, 100%);
+  --clr-black: hsl(0, 0%, 7%);
+
+  --clr-gray-100: hsl(214, 17%, 92%);
+  --clr-gray-200: hsl(0, 0%, 81%);
+  --clr-gray-400: hsl(224, 10%, 45%);
+  --clr-gray-500: hsl(217, 19%, 35%);
+
+  --clr-dark-blue: hsl(219, 29%, 14%);
+
+  --clr-purple-50: hsl(260, 100%, 95%);
+  --clr-purple-300: hsl(264, 82%, 80%);
+  --clr-purple-500: hsl(263, 55%, 52%);
+  
+  --font-barlow-sd: 'Barlow Semi Condensed', Arial, Helvetica, sans-serif;
+  --weight-500: 500;
+  --weight-600: 600;
+
+  --shadow: 1rem 1rem 3rem hsla(0, 0%, 7%, 0.3);
+}
+
+*,
+*::before,
+*::after{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  font-family: var(--font-barlow-sd);
+  background-color: var(--clr-gray-100);
+}
+
+.grid-container{
+  width: min(90%, 90rem);
+  margin: 5rem auto;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  grid-template-areas: 
+  'dan'
+  'jon'
+  'jean'
+  'pat'
+  'kira';
+}
+
+@media (min-width: 50em){
+  .grid-container{
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+    'dan kira'
+    'jon jean'
+    'pat pat'
+    ;
+  }
+}
+
+@media (min-width: 67em){
+  .grid-container{
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+    'dan dan'
+    'jon jean'
+    'pat kira'
+    ;
+  }
+}
+
+@media (min-width: 87em){
+  .grid-container{
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 
+    'dan dan jon kira'
+    'jean pat pat kira';
+  }
+
+    .daniel{
+      background: url(./assets/images/bg-pattern-quotation.svg) no-repeat top right 10%;
+    }
+  }
+
+.text-gray-100{
+  color: var(--clr-gray-100);
+}
+
+.text-gray-400{
+  color: var(--clr-gray-400);
+}
+
+.card{
+  border-radius: 0.5rem;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.card img{
+  width: 2.5rem;
+  border-radius: 50%;
+}
+
+.flex-container{
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.name{
+  font-weight: var(--weight-500);
+  font-size: 1rem;
+}
+
+.graduate{
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.card > p:first-of-type{
+  font-weight: var(--weight-600);
+  font-size: 1.6rem;
+  margin-bottom: 1rem;
+}
+
+.card > p:last-of-type{
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.daniel{
+  grid-area: dan;
+  background-color: var(--clr-purple-500);
+}
+
+.daniel img{
+  border: 2px solid var(--clr-purple-300);
+}
+
+.jonathan{
+  grid-area: jon;
+  background-color: var(--clr-gray-500);
+}
+
+.jonathan img{
+  border: 2px solid var(--clr-gray-200);
+}
+
+.jeanette{
+  grid-area: jean;
+  background-color: var(--clr-white);
+}
+
+.patrick{
+  grid-area: pat;
+  background-color: var(--clr-dark-blue);
+}
+
+.patrick img{
+  border: 2px solid var(--clr-purple-500);
+}
+
+.kira{
+  grid-area: kira;
+  background-color: var(--clr-white);
+}
